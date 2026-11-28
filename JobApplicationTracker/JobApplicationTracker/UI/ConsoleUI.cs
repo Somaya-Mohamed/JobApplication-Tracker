@@ -454,6 +454,8 @@ namespace JobApplicationTracker.UI
 				Console.WriteLine("3. List Jobs");
 				Console.WriteLine("4. Find Job By ID");
 				Console.WriteLine("5. Remove Job");
+				Console.WriteLine("6. Search Jobs");
+				Console.WriteLine("7. Sort Jobs");
 				Console.WriteLine("0. Back");
 
 				int choice = ReadInt("Choose an option: ");
@@ -478,6 +480,14 @@ namespace JobApplicationTracker.UI
 
 					case 5:
 						RemoveJob();
+						break;
+
+					case 6:
+						SearchJobsMenu();
+						break;
+
+					case 7:
+						SortJobsMenu();
 						break;
 
 					case 0:
@@ -539,16 +549,7 @@ namespace JobApplicationTracker.UI
 
 		private void ListJobs()
 		{
-			Console.WriteLine("\nID   Title                       Salary       Open   Company");
-			Console.WriteLine("----------------------------------------------------------------");
-
-			foreach (Job job in _data.Jobs.GetAll())
-			{
-				Console.WriteLine(
-					$"{job.Id,-4} {job.Title,-27} {job.Salary,-12} " +
-					$"{job.IsOpen,-6} {job.CompanyId}"
-				);
-			}
+			DisplayJobs(_data.Jobs.GetAll());
 		}
 
 		private void FindJob()
@@ -588,6 +589,138 @@ namespace JobApplicationTracker.UI
 				"Job removed successfully.",
 				"Cannot remove this job because it has existing applications."
 			);
+		}
+
+		private void SearchJobsMenu()
+		{
+			bool back = false;
+
+			while (!back)
+			{
+				ConsolePrinter.WriteTitle("\n========== SEARCH JOBS ==========");
+				Console.WriteLine("1. Search By Title");
+				Console.WriteLine("2. Search By Minimum Salary");
+				Console.WriteLine("3. Search By Title And Minimum Salary");
+				Console.WriteLine("0. Back");
+
+				int choice = ReadInt("Choose an option: ");
+
+				switch (choice)
+				{
+					case 1:
+						{
+							string keyword = ReadRequiredString("Enter title keyword: ");
+
+							List<Job> jobs = _jobService.SearchByTitle(keyword);
+
+							DisplayJobs(jobs);
+							break;
+						}
+
+					case 2:
+						{
+							decimal minimumSalary = ReadDecimal("Enter minimum salary: ");
+
+							List<Job> jobs = _jobService.SearchByMinimumSalary(minimumSalary);
+
+							DisplayJobs(jobs);
+							break;
+						}
+
+					case 3:
+						{
+							string keyword = ReadRequiredString("Enter title keyword: ");
+							decimal minimumSalary = ReadDecimal("Enter minimum salary: ");
+
+							List<Job> jobs = _jobService.SearchJobs(keyword, minimumSalary);
+
+							DisplayJobs(jobs);
+							break;
+						}
+
+					case 0:
+						back = true;
+						break;
+
+					default:
+						ConsolePrinter.WriteWarning("Invalid option.");
+						break;
+				}
+			}
+		}
+
+		private void SortJobsMenu()
+		{
+			bool back = false;
+
+			while (!back)
+			{
+				ConsolePrinter.WriteTitle("\n========== SORT JOBS ==========");
+				Console.WriteLine("1. Sort By Salary (Ascending)");
+				Console.WriteLine("2. Sort By Salary (Descending)");
+				Console.WriteLine("3. Sort By Title (Alphabetically)");
+				Console.WriteLine("0. Back");
+
+				int choice = ReadInt("Choose an option: ");
+
+				switch (choice)
+				{
+					case 1:
+						{
+							List<Job> jobs = _jobService.SortBySalaryAscending();
+
+							DisplayJobs(jobs);
+							break;
+						}
+
+					case 2:
+						{
+							List<Job> jobs = _jobService.SortBySalaryDescending();
+
+							DisplayJobs(jobs);
+							break;
+						}
+
+					case 3:
+						{
+							List<Job> jobs = _jobService.SortByTitleAlphabetically();
+
+							DisplayJobs(jobs);
+							break;
+						}
+
+					case 0:
+						back = true;
+						break;
+
+					default:
+						ConsolePrinter.WriteWarning("Invalid option.");
+						break;
+				}
+			}
+		}
+
+		private void DisplayJobs(IEnumerable<Job> jobs)
+		{
+			bool hasJobs = false;
+
+			Console.WriteLine("\nID         Title                       Salary       Open     CompanyId");
+			Console.WriteLine("------------------------------------------------------------------------");
+
+			foreach (Job job in jobs)
+			{
+				hasJobs = true;
+
+				Console.WriteLine(
+					$"{job.Id,-4} {job.Title,-33} {job.Salary,-12} " +
+					$"{job.IsOpen,-11} {job.CompanyId}"
+				);
+			}
+
+			if (!hasJobs)
+			{
+				ConsolePrinter.WriteWarning("No jobs found.");
+			}
 		}
 
 		// ==================== Candidates ====================

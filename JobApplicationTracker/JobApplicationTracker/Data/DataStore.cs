@@ -85,7 +85,7 @@ namespace JobApplicationTracker.Data
 
 		public List<T> Sort(Comparison<T> comparison)
 		{
-			List<T> sortededList = _items;
+			List<T> sortededList =new List<T>(_items);
 			sortededList.Sort(comparison);
 
 			return sortededList;
