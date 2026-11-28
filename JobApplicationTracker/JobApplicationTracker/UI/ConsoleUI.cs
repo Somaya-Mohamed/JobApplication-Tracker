@@ -80,6 +80,62 @@ namespace JobApplicationTracker.UI
 			testCompanyService.ApproveCompany(102);
 		}
 
+		private void TestEventException()
+		{
+			AppData testData = new AppData();
+
+			Company company = new Company
+			{
+				Id = 1,
+				Name = "Test Company",
+				Status = CompanyStatus.Approved
+			};
+
+			Candidate candidate = new Candidate
+			{
+				Id = 1,
+				FullName = "Test Candidate",
+				Email = "test@example.com"
+			};
+
+			Job job = new Job
+			{
+				Id = 1,
+				Title = "Junior .NET Developer",
+				CompanyId = 1,
+				IsOpen = true
+			};
+
+			testData.Companies.Add(company);
+			testData.Candidates.Add(candidate);
+			testData.Jobs.Add(job);
+			testData.JobsById.Add(job.Id, job);
+
+			ApplicationService testApplicationService = new ApplicationService(testData);
+
+			testApplicationService.ApplicationSubmittedEvent += (sender, e) =>
+			{
+				Console.WriteLine("Subscriber 1 worked");
+			};
+
+			testApplicationService.ApplicationSubmittedEvent += (sender, e) =>
+			{
+				throw new Exception("Something went wrong!");
+			};
+
+			testApplicationService.ApplicationSubmittedEvent += (sender, e) =>
+			{
+				Console.WriteLine("Subscriber 3 worked");
+			};
+
+
+			Console.WriteLine("\n--- Testing Event Exception Handling ---");
+
+			bool result = testApplicationService.ApplyForJob(1, 1);
+
+			Console.WriteLine($"Application submitted successfully: {result}");
+		}
+
 		// ==================== Main Menu ====================
 
 		public void Run()
@@ -95,6 +151,7 @@ namespace JobApplicationTracker.UI
 				Console.WriteLine("4. Candidates");
 				Console.WriteLine("5. Applications");
 				Console.WriteLine("6. Test Lambda Subscription");
+				Console.WriteLine("7. Test Event Exception");
 				Console.WriteLine("0. Exit");
 
 				int choice = ReadInt("Choose an option: ");
@@ -123,6 +180,10 @@ namespace JobApplicationTracker.UI
 
 					case 6:
 						TestLambdaSubscription();
+						break;
+
+					case 7:
+						TestEventException();
 						break;
 
 					case 0:

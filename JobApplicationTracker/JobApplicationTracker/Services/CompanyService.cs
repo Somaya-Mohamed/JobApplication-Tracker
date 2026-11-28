@@ -1,6 +1,7 @@
 ﻿using JobApplicationTracker.Data;
 using JobApplicationTracker.Enums;
 using JobApplicationTracker.Events;
+using JobApplicationTracker.Helpers;
 using JobApplicationTracker.Models;
 using System;
 using System.Collections.Generic;
@@ -107,8 +108,8 @@ namespace JobApplicationTracker.Services
 				return false;
 
 			CompanyApprovedEventArgs args = new CompanyApprovedEventArgs(company.Id, company.Name);
-			CompanyApprovedEvent?.Invoke(this, args);
-
+			//CompanyApprovedEvent?.Invoke(this, args);
+			EventRaiser.Raise(this, CompanyApprovedEvent, args);
 			return true;
 		}
 

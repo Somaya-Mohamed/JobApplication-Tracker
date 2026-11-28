@@ -1,6 +1,7 @@
 ﻿using JobApplicationTracker.Data;
 using JobApplicationTracker.Enums;
 using JobApplicationTracker.Events;
+using JobApplicationTracker.Helpers;
 using JobApplicationTracker.Models;
 using System;
 using System.Collections.Generic;
@@ -59,7 +60,8 @@ namespace JobApplicationTracker.Services
 			//_data.AppliedJobs.Add(applicationKey);
 
 			ApplicationSubmittedEventArgs args = new ApplicationSubmittedEventArgs(application.Id, application.JobId, application.CandidateId);
-			ApplicationSubmittedEvent?.Invoke(this, args);
+			//ApplicationSubmittedEvent?.Invoke(this, args);
+			EventRaiser.Raise(this, ApplicationSubmittedEvent, args);
 
 			return true;
 
@@ -98,7 +100,8 @@ namespace JobApplicationTracker.Services
 			}
 
 			ApplicationStatusChangedEventArgs args = new ApplicationStatusChangedEventArgs(application.Id, oldStatus, newStatus);
-			ApplicationStatusChangedEvent?.Invoke(this, args);
+			//ApplicationStatusChangedEvent?.Invoke(this, args);
+			EventRaiser.Raise(this, ApplicationStatusChangedEvent, args);
 
 			return true;
 
