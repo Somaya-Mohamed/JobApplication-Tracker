@@ -5,7 +5,7 @@ using System.Text;
 
 namespace JobApplicationTracker.Events
 {
-	public sealed class ApplicationSubmittedEventArgs
+	public sealed class ApplicationSubmittedEventArgs : EventArgs
 	{
 
 		public int ApplicationId { get; }

@@ -32,17 +32,52 @@ namespace JobApplicationTracker.UI
 			_applicationService = new ApplicationService(data);
 			_notificationService = new NotificationService();
 
+			//publisher     Event                   subscriber           EventHandler(method)
 			_companyService.CompanyApprovedEvent += _notificationService.OnCompanyApproved;
 			_applicationService.ApplicationSubmittedEvent += _notificationService.OnApplicationSubmitted;
 			_applicationService.ApplicationStatusChangedEvent += _notificationService.OnApplicationStatusChanged;
+		}
 
-			//Lambda Subscription & unSubscription::
+
+		private void TestLambdaSubscription()
+		{
+			AppData testData = new AppData();
+
+			CompanyService testCompanyService = new CompanyService(testData);
+
+			Company company1 = new Company
+			{
+				Id = 101,
+				Name = "Test Company 1",
+				Status = CompanyStatus.Pending
+			};
+
+			Company company2 = new Company
+			{
+				Id = 102,
+				Name = "Test Company 2",
+				Status = CompanyStatus.Pending
+			};
+
+			testData.Companies.Add(company1);
+			testData.Companies.Add(company2);
+
 			EventHandler<CompanyApprovedEventArgs> handler = (sender, e) =>
 			{
 				Console.WriteLine($"Lambda: {e.CompanyName} approved!");
 			};
-			_companyService.CompanyApprovedEvent += handler;
-			_companyService.CompanyApprovedEvent -= handler;
+
+			testCompanyService.CompanyApprovedEvent += handler;
+
+			Console.WriteLine("\n--- Before Unsubscribe ---");
+
+			testCompanyService.ApproveCompany(101);
+
+			testCompanyService.CompanyApprovedEvent -= handler;
+
+			Console.WriteLine("\n--- After Unsubscribe ---");
+
+			testCompanyService.ApproveCompany(102);
 		}
 
 		// ==================== Main Menu ====================
@@ -59,6 +94,7 @@ namespace JobApplicationTracker.UI
 				Console.WriteLine("3. Jobs");
 				Console.WriteLine("4. Candidates");
 				Console.WriteLine("5. Applications");
+				Console.WriteLine("6. Test Lambda Subscription");
 				Console.WriteLine("0. Exit");
 
 				int choice = ReadInt("Choose an option: ");
@@ -83,6 +119,10 @@ namespace JobApplicationTracker.UI
 
 					case 5:
 						ApplicationsMenu();
+						break;
+
+					case 6:
+						TestLambdaSubscription();
 						break;
 
 					case 0:

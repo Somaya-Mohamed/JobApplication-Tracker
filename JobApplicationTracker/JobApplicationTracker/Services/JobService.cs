@@ -100,8 +100,7 @@ namespace JobApplicationTracker.Services
 		{
 			return _data.Jobs.Find(job =>
 			job.Title.Contains(titleKeyWord, StringComparison.OrdinalIgnoreCase)
-			&& job.Salary >= minimumSalary
-			&& job.IsOpen);
+			&& job.Salary >= minimumSalary);
 		}
 
 		public List<Job> SortBySalaryAscending()
