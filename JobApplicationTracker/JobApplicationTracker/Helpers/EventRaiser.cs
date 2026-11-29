@@ -8,6 +8,12 @@ namespace JobApplicationTracker.Helpers
 	{
 		public static void Raise<TEventargs>(object sender, EventHandler<TEventargs> eventHandler, TEventargs args)
 		{
+			if (eventHandler == null) //System.NullReferenceException: 'Object reference not set to an instance of an object.'eventHandler was null.
+			{
+				Console.WriteLine($"Event has No subscribers");
+				return;
+			}
+
 			foreach (Delegate subscriber in eventHandler.GetInvocationList())
 			{
 				try
