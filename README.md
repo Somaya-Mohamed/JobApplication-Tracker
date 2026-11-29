@@ -1,30 +1,30 @@
 # Job Application Tracker
 
-A C# Console Application for managing companies, recruiters, job vacancies, candidates, and job applications.
+A C# Console Application that simulates a job portal system, allowing companies and recruiters to manage job vacancies while candidates browse and apply for available opportunities.
 
-This project is developed incrementally across multiple sprints, focusing on C# fundamentals, object-oriented programming, collections, generics, delegates, events, and clean code organization.
+The project was developed incrementally across two sprints, focusing on C# fundamentals, object-oriented programming, generic programming, collections, delegates, lambda expressions, and event-driven programming.
 
 ## Project Overview
 
-Job Application Tracker simulates a simple job portal workflow:
+Job Application Tracker simulates a simplified job portal workflow:
 
-- Companies register and wait for admin approval.
-- Recruiters manage job vacancies.
-- Candidates browse and apply for available jobs.
+- Companies register and wait for admin approval before publishing jobs.
+- Recruiters manage job vacancies associated with their companies.
+- Candidates can apply for open jobs published by approved companies.
 - The system validates business rules and prevents invalid or duplicate operations.
-- Event-driven notifications respond to important business operations, such as company approval and application status updates.
+- Event-driven notifications respond to important business operations.
 
-All data is stored in memory and is reset when the application restarts.
+All application data is stored in memory and is reset whenever the application restarts.
 
 ## Features
 
 ### Companies
 - Add, update, list, and remove companies.
 - Manage company statuses: Pending, Approved, and Rejected.
-- List companies by status.
-- Undo the most recent status change using a Stack.
-- Allow job creation only for approved companies.
-- Trigger an event when a company is approved.
+- Filter companies by status.
+- Undo the most recent company status change using a Stack.
+- Restrict job creation to approved companies.
+- Raise an event when a company is approved.
 
 ### Recruiters
 - Add, update, list, and remove recruiters.
@@ -32,9 +32,9 @@ All data is stored in memory and is reset when the application restarts.
 
 ### Jobs
 - Add, update, list, search, and remove jobs.
-- Find jobs by ID using a Dictionary.
+- Retrieve jobs by ID using a Dictionary.
 - Search jobs by title keyword and minimum salary.
-- Combine search filters.
+- Combine multiple search filters.
 - Sort jobs by salary (ascending or descending) and title.
 - Keep the Jobs DataStore and Dictionary synchronized.
 - Prevent removing jobs that have existing applications.
@@ -42,23 +42,24 @@ All data is stored in memory and is reset when the application restarts.
 ### Candidates
 - Add, update, list, and remove candidates.
 - Prevent duplicate email addresses.
-- Compare emails case-insensitively using a HashSet.
+- Perform case-insensitive email comparison using a HashSet.
 
 ### Applications
 - Apply for open jobs.
 - Validate candidate and job existence.
-- Allow applications only when the job's company is approved.
+- Allow applications only for jobs belonging to approved companies.
 - Prevent duplicate applications by the same candidate for the same job.
 - Manage application statuses.
 - Keep the applied-jobs HashSet synchronized when applications are removed.
-- Trigger events when applications are submitted or their statuses change.
+- Raise events when applications are submitted or their statuses change.
 
 ### Event-Driven Notifications
-- Use `EventHandler<TEventArgs>` to define strongly typed events.
+- Define strongly typed events using `EventHandler<TEventArgs>`.
 - Create custom EventArgs classes to carry event data.
-- Subscribe to events using named handler methods and lambda expressions.
-- Unsubscribe from events when needed.
-- Display notifications for company approval, application submission, and application status changes.
+- Subscribe to events using named methods and lambda expressions.
+- Support event subscription and unsubscription.
+- Notify subscribers about company approval, application submission, and application status changes.
+- Isolate subscriber exceptions using `GetInvocationList()` and individual try/catch blocks, ensuring that one failing subscriber does not prevent the remaining subscribers from executing.
 
 ### Console User Interface
 - Main menu and separate menus for each entity.
@@ -68,7 +69,7 @@ All data is stored in memory and is reset when the application restarts.
 
 ## Technologies & Concepts
 
-- C# and .NET Console Application
+- C# and .NET
 - Object-Oriented Programming (OOP)
 - Interfaces and Generic Constraints
 - Generic DataStore
@@ -79,10 +80,12 @@ All data is stored in memory and is reset when the application restarts.
 - Events and `EventHandler<TEventArgs>`
 - Custom EventArgs
 - Event Subscription and Unsubscription
-- In-memory data storage
-- Service-based organization
-- Search and sorting without LINQ
-- Console input validation and exception handling
+- Multicast Delegates and GetInvocationList
+- Exception Handling
+- In-memory Data Storage
+- Service-based Code Organization
+- Searching and Sorting without LINQ
+- Console Input Validation
 
 ## Project Structure
 
@@ -100,7 +103,8 @@ JobApplicationTracker/
 │   ├── ApplicationSubmittedEventArgs.cs
 │   └── CompanyApprovedEventArgs.cs
 ├── Helpers/
-│   └── ConsolePrinter.cs
+│   ├── ConsolePrinter.cs
+│   └── EventRaiser.cs
 ├── Interfaces/
 │   └── IEntity.cs
 ├── Models/
@@ -110,9 +114,9 @@ JobApplicationTracker/
 │   ├── Job.cs
 │   └── Recruiter.cs
 ├── Practice/
-│   ├── CollectionsPractice.cs
+│   ├── Collections.cs
 │   ├── GenericMethods.cs
-│   ├── Delegates.cs
+│   ├── Delegates_LambdaExp.cs
 │   └── Events.cs
 ├── Services/
 │   ├── ApplicationService.cs
@@ -129,46 +133,50 @@ JobApplicationTracker/
 ## Getting Started
 
 ### Prerequisites
+
 - Visual Studio or another C# IDE.
 - A .NET SDK compatible with the project's target framework.
 
-### Run the Application
-
-1. Clone the repository:
+### Clone the Repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/Somaya-Mohamed/JobApplication-Tracker.git
 ```
 
-2. Open the solution in Visual Studio.
-3. Build the solution.
-4. Run the project.
+### Run the Application
 
-The application seeds initial data automatically when it starts. No database configuration is required.
+1. Open the cloned project or solution in Visual Studio.
+2. Build the solution.
+3. Run the application.
 
-## Sprint 1 — Core Console Application
+The application automatically seeds initial data when it starts. No database configuration is required.
 
-- Models and enums.
-- Generic DataStore implementation.
-- Seed data.
-- Basic entity operations.
-- Dictionary-based job lookup.
-- Case-insensitive candidate email uniqueness.
-- Duplicate application prevention.
-- Undo company status changes.
-- Console menus and colored output.
-- Safe input handling.
+## Development Sprints
 
-## Sprint 2 — Advanced C# and Application Workflows
+### Sprint 1 — Core Console Application
 
-- Delegates: Func, Action, Predicate, and Comparison.
-- Lambda Expressions.
-- Search and sorting using delegates and collections without LINQ.
-- Company approval workflow and status management.
-- Application workflow and business-rule validation.
-- Duplicate application protection.
-- Event-driven notifications using EventHandler and custom EventArgs.
-- Named event handlers, lambda subscriptions, and unsubscription.
+- Implemented models, enums, and the IEntity interface.
+- Built a reusable generic DataStore.
+- Added initial seed data.
+- Implemented CRUD operations for the main entities.
+- Used Dictionary for job lookup by ID.
+- Used HashSet for case-insensitive candidate email uniqueness and duplicate application prevention.
+- Used Stack to undo company status changes.
+- Implemented business-rule validation.
+- Built console menus and formatted output.
+- Added safe console input handling.
+
+### Sprint 2 — Advanced C# and Application Workflows
+
+- Practiced and implemented delegates: Func, Action, Predicate, and Comparison.
+- Applied lambda expressions.
+- Implemented job searching and sorting using delegates and collections without LINQ.
+- Added company approval workflow and status management.
+- Implemented application submission and status update workflows.
+- Strengthened duplicate application protection.
+- Implemented event-driven notifications using EventHandler and custom EventArgs.
+- Practiced named handlers, lambda subscriptions, and unsubscription.
+- Implemented safe event raising with independent subscriber exception handling.
 
 ## Git Workflow
 
@@ -178,20 +186,22 @@ Check the current working tree:
 git status
 ```
 
-Stage and commit completed work:
+Stage and commit changes:
 
 ```bash
 git add .
-git commit -m "Describe the completed requirement"
+git commit -m "Describe the completed change"
 ```
 
-Push commits:
+Push commits to GitHub:
 
 ```bash
 git push
 ```
 
-After completing a sprint, create and push its tag:
+### Sprint Tags
+
+Create and push a tag after completing a sprint:
 
 ```bash
 git tag sprint-1
@@ -207,9 +217,10 @@ git push origin sprint-2
 
 ## Important Notes
 
-- No database or Entity Framework is used in the current console application.
+- The application uses in-memory storage; data is not persisted after the application closes.
+- No database or Entity Framework is used in this console version.
 - LINQ is intentionally not used in the project implementation.
-- All data is stored in memory and is reset when the application restarts.
+- The project is organized into separate models, data, services, helpers, and UI layers to keep responsibilities clear.
 
 ---
 
